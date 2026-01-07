@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ProShop | All-in-One</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-indigo-600 p-4 text-white flex justify-between px-10 sticky top-0 z-50 shadow-lg">
+        <h1 class="text-2xl font-black">PRO-SHOP</h1>
+        <div class="space-x-6">
+            <a href="/">Home</a>
+            <a href="/dashboard">My Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-6 flex flex-wrap gap-4 px-6 justify-between">
+        <div class="flex gap-2">
+            <a href="/?category=All" class="bg-white border px-4 py-2 rounded-lg">All</a>
+            <a href="/?category=Electronics" class="bg-white border px-4 py-2 rounded-lg text-indigo-600 font-bold">Electronics</a>
+            <a href="/?category=Fashion" class="bg-white border px-4 py-2 rounded-lg text-indigo-600 font-bold">Fashion</a>
+        </div>
+        <select onchange="location = this.value;" class="border p-2 rounded-lg">
+            <option value="#">Sort By Price</option>
+            <option value="/?sort=low&category={{current_cat}}">Low to High</option>
+            <option value="/?sort=high&category={{current_cat}}">High to Low</option>
+        </select>
+    </div>
+
+    <main class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+        {% for p in products %}
+        <div class="bg-white p-4 rounded-3xl shadow hover:shadow-2xl transition border">
+            <img src="{{ p.img }}" class="w-full h-48 object-cover rounded-2xl mb-4">
+            <h3 class="font-bold text-lg">{{ p.name }}</h3>
+            <p class="text-indigo-600 font-black text-xl">₹{{ p.price }}</p>
+            
+            <form action="/place_order" method="POST" class="mt-4 space-y-2">
+                <input type="hidden" name="item_name" value="{{ p.name }}">
+                <input type="hidden" name="price" value="{{ p.price }}">
+                <select name="payment_method" class="w-full text-xs border p-1 rounded">
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="Online Payment">Online Payment (UPI/Card)</option>
+                </select>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-xl font-bold">BUY NOW</button>
+            </form>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
